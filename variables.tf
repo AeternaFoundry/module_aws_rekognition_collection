@@ -6,12 +6,17 @@ Required:
 Optional:
     - region
     - tags
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
     collection_id = string
     region        = optional(string)
     tags          = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 
